@@ -1,0 +1,65 @@
+{
+  "name": "@volley-sideout/web-public",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "tags": [
+      "type:app",
+      "domain:web"
+    ],
+    "targets": {
+      "build": {
+        "command": "next build",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "outputs": [
+          "{projectRoot}/.next",
+          "!{projectRoot}/.next/cache"
+        ]
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.json --noEmit",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "dependsOn": [
+          "build"
+        ]
+      },
+      "dev": {
+        "command": "next dev --port 3000",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "continuous": true
+      },
+      "start": {
+        "command": "next start --port 3000",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "dependsOn": [
+          "build"
+        ],
+        "continuous": true
+      }
+    }
+  },
+  "dependencies": {
+    "@mantine/core": "^9.9.3",
+    "@mantine/hooks": "^9.9.3",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "postcss-preset-mantine": "^1.18.0"
+  }
+}

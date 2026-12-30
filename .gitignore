@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out-tsc/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Tools
+.nx/cache/
+.nx/workspace-data/
+.eslintcache
+coverage/
+test-output/
+playwright-report/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# System and editor
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.idea/
+.claude/settings.local.json
+
+# Tickets live in GitHub Issues; these are local working copies
+.sdd/features/*/tickets.md
+.sdd/features/*/tickets/

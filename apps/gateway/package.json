@@ -1,0 +1,55 @@
+{
+  "name": "@volley-sideout/gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "tags": [
+      "type:app",
+      "domain:gateway"
+    ],
+    "targets": {
+      "build": {
+        "command": "tsc -p tsconfig.app.json",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.spec.json",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "start": {
+        "command": "node dist/main.js",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "dependsOn": [
+          "build"
+        ],
+        "continuous": true
+      }
+    }
+  },
+  "dependencies": {
+    "@apollo/gateway": "^2.14.5",
+    "@apollo/server": "^5.5.5",
+    "@as-integrations/express5": "^1.1.2",
+    "@nestjs/apollo": "^14.3.2",
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/graphql": "^14.3.2",
+    "@nestjs/platform-express": "^12.8.0",
+    "graphql": "^16.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.8.0"
+  }
+}

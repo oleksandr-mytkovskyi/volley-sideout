@@ -19,7 +19,7 @@ Product scope, tournament rules and architecture are in [README.md](../README.md
 
 ## Structure
 
-All paths are planned. No code exists yet.
+`apps/web-public`, `apps/gateway` and `apps/competition` exist as empty apps. The other paths are planned.
 
 - `apps/web-public`: public pages, registration, referee score entry
 - `apps/web-organizer`: back office for organizers and admins
@@ -35,15 +35,20 @@ After the MVP: `ranking`, `notification` and `mobile`.
 
 ## Commands
 
-All planned. None work until feature 1 is built, and feature 1 may change them.
+Node.js 24.13 or newer 24.x is required (`.nvmrc`).
 
-- Install: `npm install`
-- Run: `docker compose up --build`
+- Install: `npm ci`
+- Run everything: `docker compose up --build` _(planned, not working yet)_
+- Run one app: `npx nx start @volley-sideout/<app>`; for the web app with live reload, `npx nx dev @volley-sideout/web-public`. Ports: `web-public` 3000, `gateway` 4000, `competition` 4001
 - Test: `npx nx run-many -t test`
 - Lint and type check: `npx nx run-many -t lint typecheck`
+- Build: `npx nx run-many -t build`
+- Format: `npx prettier --write .`
 
 ## Conventions
 
+- Every project has a `type:` and a `domain:` tag in its `package.json`. A new domain also needs a rule in `eslint.config.mjs`.
+- The services are ES modules, because NestJS 12 is. Relative imports in them end in `.js`. TypeScript builds them without a bundler.
 - Apps only wire things up. Logic goes in `libs/`, and one domain never imports another.
 - A service never reads another service's schema. It stores the other record's ID, without a foreign key.
 - Organizer and admin flags come from the access token. Access to a specific tournament is checked in `competition`.
@@ -74,3 +79,4 @@ All planned. None work until feature 1 is built, and feature 1 may change them.
 - 2026-12-30: TypeScript, Apollo Server and `graphql` stay one major version behind until Nx, `typescript-eslint` and NestJS support the newer ones.
 - 2026-12-30: The gateway uses a supergraph schema generated at build time, so it starts even when a service is down.
 - 2026-12-30: The page language is kept in a cookie, not in the URL. Language-specific addresses can be added later.
+- 2026-12-30: ESLint stays on version 9, because plugins that `eslint-config-next` uses don't accept 10 yet.
