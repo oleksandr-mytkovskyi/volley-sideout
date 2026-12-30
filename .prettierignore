@@ -1,0 +1,13 @@
+package-lock.json
+dist/
+out-tsc/
+.next/
+next-env.d.ts
+.nx/
+coverage/
+test-output/
+
+# Hand-formatted documents
+/README.md
+/MVP.md
+/.sdd/
